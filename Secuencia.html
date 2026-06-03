@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diagrama de Secuencia - Supermercado</title>
+
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body{
+            background:#f6f1dc;
+            padding:30px;
+        }
+
+        .contenedor{
+            width:95%;
+            max-width:1400px;
+            margin:auto;
+            background:white;
+            padding:30px;
+            border-radius:15px;
+            box-shadow:0 4px 15px rgba(0,0,0,0.1);
+            border:2px solid #f0d46b;
+        }
+
+        h1{
+            text-align:center;
+            color:#b8860b;
+            margin-bottom:30px;
+            font-size:36px;
+        }
+
+        .descripcion{
+            text-align:center;
+            color:#666;
+            margin-bottom:40px;
+            font-size:18px;
+        }
+
+        .mermaid{
+            display:flex;
+            justify-content:center;
+        }
+
+    </style>
+
+</head>
+<body>
+
+    <div class="contenedor">
+
+        <h1>DIAGRAMA DE SECUENCIA</h1>
+
+        <p class="descripcion">
+            Proceso de compra - Supermercados El Líder
+        </p>
+
+        <div class="mermaid">
+
+sequenceDiagram
+
+    actor Cliente
+    participant Sistema
+    participant Inventario
+    participant Factura
+    participant BaseDatos
+
+    Cliente->>Sistema: Selecciona productos
+
+    Sistema->>Inventario: Verificar stock
+
+    Inventario-->>Sistema: Stock disponible
+
+    Cliente->>Sistema: Confirmar compra
+
+    Sistema->>Factura: Generar factura
+
+    Factura-->>Sistema: Factura creada
+
+    Sistema->>Inventario: Actualizar stock
+
+    Inventario-->>Sistema: Stock actualizado
+
+    Sistema->>BaseDatos: Guardar venta
+
+    BaseDatos-->>Sistema: Venta registrada
+
+    Sistema-->>Cliente: Mostrar compra exitosa
+
+        </div>
+
+    </div>
+
+    <script>
+
+        mermaid.initialize({
+            startOnLoad:true,
+            theme:"default"
+        });
+
+    </script>
+
+</body>
+</html>

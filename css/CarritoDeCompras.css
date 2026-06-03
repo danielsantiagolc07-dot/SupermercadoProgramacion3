@@ -1,0 +1,83 @@
+
+
+        body{
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f4f4f4;
+            margin: 0;
+            padding: 20px;
+        }
+
+        h1{
+            text-align: center;
+            color: #2e7d32;
+        }
+
+        table{
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            margin-top: 30px;
+            box-shadow: 0px 2px 8px rgba(0,0,0,0.2);
+        }
+
+        th{
+            background: #2e7d32;
+            color: white;
+            padding: 15px;
+        }
+
+        td{
+            padding: 15px;
+            text-align: center;
+            border-bottom: 1px solid #ddd;
+        }
+
+        img{
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+        .total{
+            margin-top: 20px;
+            text-align: right;
+            font-size: 25px;
+            font-weight: bold;
+            color: #2e7d32;
+        }
+
+        .btn-eliminar{
+            background: red;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 5px;
+            text-decoration: none;
+        }
+
+        .btn-eliminar:hover{
+            background: darkred;
+        }
+
+        .btn-comprar{
+            display: inline-block;
+            margin-top: 20px;
+            background: #2e7d32;
+            color: white;
+            padding: 12px 25px;
+            border-radius: 5px;
+            text-decoration: none;
+        }
+
+        .btn-comprar:hover{
+            background: #1b5e20;
+        }
+
+        .vacio{
+            text-align: center;
+            margin-top: 50px;
+            font-size: 22px;
+            color: gray;
+        }
+
+    

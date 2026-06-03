@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diagrama de Casos de Uso - Supermercado</title>
+
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body{
+            background:#f6f1dc;
+            padding:30px;
+        }
+
+        .contenedor{
+            width:95%;
+            max-width:1500px;
+            margin:auto;
+            background:white;
+            padding:30px;
+            border-radius:15px;
+            box-shadow:0 4px 15px rgba(0,0,0,0.1);
+            border:2px solid #f0d46b;
+        }
+
+        h1{
+            text-align:center;
+            color:#b8860b;
+            margin-bottom:30px;
+            font-size:36px;
+        }
+
+        .descripcion{
+            text-align:center;
+            color:#666;
+            margin-bottom:40px;
+            font-size:18px;
+        }
+
+        .mermaid{
+            display:flex;
+            justify-content:center;
+        }
+
+    </style>
+
+</head>
+<body>
+
+    <div class="contenedor">
+
+        <h1>DIAGRAMA DE CASOS DE USO</h1>
+
+        <p class="descripcion">
+            Sistema Integral - Supermercados El Líder
+        </p>
+
+        <div class="mermaid">
+
+flowchart LR
+
+    %% ACTORES
+
+    Cliente([Cliente])
+    Cajero([Cajero])
+    Admin([Administrador])
+
+    %% CASOS DE USO CLIENTE
+
+    UC1((Consultar Productos))
+    UC2((Realizar Compra))
+    UC3((Consultar Historial))
+
+    %% CASOS DE USO CAJERO
+
+    UC4((Registrar Venta))
+    UC5((Generar Factura))
+    UC6((Gestionar Pagos))
+
+    %% CASOS DE USO ADMIN
+
+    UC7((Gestionar Productos))
+    UC8((Gestionar Inventario))
+    UC9((Gestionar Proveedores))
+    UC10((Generar Reportes))
+    UC11((Gestionar Usuarios))
+
+    %% RELACIONES CLIENTE
+
+    Cliente --> UC1
+    Cliente --> UC2
+    Cliente --> UC3
+
+    %% RELACIONES CAJERO
+
+    Cajero --> UC4
+    Cajero --> UC5
+    Cajero --> UC6
+
+    %% RELACIONES ADMIN
+
+    Admin --> UC7
+    Admin --> UC8
+    Admin --> UC9
+    Admin --> UC10
+    Admin --> UC11
+
+        </div>
+
+    </div>
+
+    <script>
+
+        mermaid.initialize({
+            startOnLoad:true,
+            theme:"default"
+        });
+
+    </script>
+
+</body>
+</html>

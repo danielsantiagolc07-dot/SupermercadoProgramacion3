@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Diagrama ER - Supermercado</title>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f4f4;
+      margin: 0;
+      padding: 20px;
+    }
+
+    h1 {
+      text-align: center;
+      color: #333;
+    }
+
+    .container {
+      background: white;
+      width: 98%;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      overflow-x: auto;
+    }
+
+    .mermaid {
+      display: flex;
+      justify-content: center;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Diagrama Entidad-Relación - Sistema de Supermercado</h1>
+
+  <div class="container">
+    <div class="mermaid">
+      erDiagram
+
+      CLIENTE {
+          int id_cliente PK
+          string nombre
+          string apellido
+          string telefono
+          string correo
+          string direccion
+      }
+
+      FACTURA {
+          int id_factura PK
+          date fecha
+          decimal subtotal
+          decimal iva
+          decimal total
+          string metodo_pago
+          int id_cliente FK
+          int id_usuario FK
+      }
+
+      DETALLE_FACTURA {
+          int id_detalle PK
+          int cantidad
+          decimal precio_unitario
+          decimal subtotal
+          int id_factura FK
+          int id_producto FK
+      }
+
+      PRODUCTO {
+          int id_producto PK
+          string codigo
+          string nombre
+          string descripcion
+          decimal precio
+          int stock
+          string categoria
+          int id_proveedor FK
+      }
+
+      PROVEEDOR {
+          int id_proveedor PK
+          string nombre_empresa
+          string telefono
+          string correo
+          string direccion
+      }
+
+      USUARIO {
+          int id_usuario PK
+          string nombre_usuario
+          string contrasena
+          string rol
+      }
+
+      INVENTARIO {
+          int id_inventario PK
+          int stock_actual
+          int stock_minimo
+          date fecha_actualizacion
+          int id_producto FK
+      }
+
+      CLIENTE ||--o{ FACTURA : genera
+      USUARIO ||--o{ FACTURA : registra
+      FACTURA ||--o{ DETALLE_FACTURA : contiene
+      PRODUCTO ||--o{ DETALLE_FACTURA : aparece_en
+      PROVEEDOR ||--o{ PRODUCTO : suministra
+      PRODUCTO ||--|| INVENTARIO : controla
+
+    </div>
+  </div>
+
+  <script>
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: 'default',
+      er: {
+        layoutDirection: 'LR'
+      },
+      flowchart: {
+        useMaxWidth: true,
+        htmlLabels: true
+      }
+    });
+  </script>
+
+</body>
+</html>
